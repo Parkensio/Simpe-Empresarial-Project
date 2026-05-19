@@ -1,0 +1,79 @@
+﻿@model SinpeEmpresarial.Models.Usuario
+
+@{
+    ViewBag.Title = "Detalles Usuario";
+}
+
+<div class="text-center">
+    <h1>Detalles del Usuario</h1>
+    <br>
+    <br>
+
+    <div class="card mx-auto"
+         style="width: 18rem;"
+         role="region"
+         aria-label="Detalles del usuario">
+
+        <ul class="list-group list-group-flush">
+
+            <li class="list-group-item">
+                <strong>ID:</strong> @Model.IdUsuario
+            </li>
+
+            <li class="list-group-item">
+                <strong>Nombres:</strong> @Model.Nombres
+            </li>
+
+            <li class="list-group-item">
+                <strong>Primer Apellido:</strong> @Model.PrimerApellido
+            </li>
+
+            <li class="list-group-item">
+                <strong>Segundo Apellido:</strong> @Model.SegundoApellido
+            </li>
+
+            <li class="list-group-item">
+                <strong>Identificación:</strong> @Model.Identificacion
+            </li>
+
+            <li class="list-group-item">
+                <strong>Correo Electrónico:</strong> @Model.CorreoElectronico
+            </li>
+
+            <li class="list-group-item">
+                <strong>Comercio (ID):</strong> @Model.IdComercio
+            </li>
+
+            <li class="list-group-item">
+                <strong>Fecha de Registro:</strong>
+                @Model.FechaDeRegistro.ToString("dd/MM/yyyy")
+            </li>
+
+            <li class="list-group-item">
+                <strong>Fecha de Modificación:</strong>
+                @(Model.FechaDeModificacion != null ?
+                                Model.FechaDeModificacion.Value.ToString("dd/MM/yyyy") :
+                                        "Sin modificaciones")
+            </li>
+
+            <li class="list-group-item">
+                <strong>Estado:</strong>
+                @(Model.Estado ? "Activo" : "Inactivo")
+            </li>
+
+        </ul>
+    </div>
+
+    <br>
+
+    <a class="btn btn-warning"
+       asp-action="Edit"
+       asp-route-id="@Model.IdUsuario">
+        Editar
+    </a>
+
+    <a class="btn btn-primary text-white text-decoration-none"
+       asp-action="Index">
+        Regresar
+    </a>
+</div>

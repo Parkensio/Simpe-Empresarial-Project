@@ -1,0 +1,6 @@
+@SinpeEmpresarial.API_HostAddress = http://localhost:5110
+
+GET {{SinpeEmpresarial.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

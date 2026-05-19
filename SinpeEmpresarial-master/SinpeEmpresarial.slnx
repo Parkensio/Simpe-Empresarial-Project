@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SinpeEmpresarial.API/SinpeEmpresarial.API.csproj" Id="ecdbb2e1-21ac-4a77-8fa6-f852150dab65" />
+  <Project Path="SinpeEmpresarial/SinpeEmpresarial.csproj" />
+</Solution>

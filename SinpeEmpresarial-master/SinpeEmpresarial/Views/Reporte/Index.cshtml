@@ -1,0 +1,126 @@
+﻿@model IEnumerable<SinpeEmpresarial.Models.ReporteMensual>
+
+@{
+    ViewBag.Title = "Lista De Reportes Mensuales";
+
+    var totalRecaudado = Model?.Sum(x => x.MontoTotalRecaudado) ?? 0;
+    var totalComision = Model?.Sum(x => x.MontoTotalComision) ?? 0;
+    var totalSinpes = Model?.Sum(x => x.CantidadDeSINPES) ?? 0;
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">📊 Reportes Mensuales</h2>
+        <p class="text-muted">Resumen financiero por comercio</p>
+    </div>
+
+    <div class="row text-center mb-4">
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <p class="text-muted mb-1">Total Recaudado</p>
+                <h5 class="text-success fw-bold">₡@totalRecaudado.ToString("N2")</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <p class="text-muted mb-1">Total Comisión</p>
+                <h5 class="text-danger fw-bold">₡@totalComision.ToString("N2")</h5>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm">
+                <p class="text-muted mb-1">Total SINPES</p>
+                <h5 class="fw-bold">@totalSinpes</h5>
+            </div>
+        </div>
+
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="text-end mb-4">
+            <a asp-action="Generar" class="btn btn-success px-4 py-2 shadow-sm">
+                📊 Generar reportes
+            </a>
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="card mb-4 p-4 shadow-sm border-0">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+                        <h5 class="fw-semibold mb-0">
+                            @(item.Comercio != null ? item.Comercio.Nombre : "Sin comercio")
+                        </h5>
+
+                        <small class="text-muted">
+                            📅 @item.FechaDelReporte.ToString("dd/MM/yyyy")
+                        </small>
+                    </div>
+
+                    <span class="badge bg-primary px-3 py-2">
+                        📊 Reporte
+                    </span>
+
+                </div>
+
+                <hr />
+
+                <div class="row text-center">
+
+                    <div class="col-md-3">
+                        <p class="text-muted mb-1">Cajas</p>
+                        <h6>@item.CantidadDeCajas</h6>
+                    </div>
+
+                    <div class="col-md-3">
+                        <p class="text-muted mb-1">SINPES</p>
+                        <h6>@item.CantidadDeSINPES</h6>
+                    </div>
+
+                    <div class="col-md-3">
+                        <p class="text-muted mb-1">Recaudado</p>
+                        <h6 class="text-success">₡@item.MontoTotalRecaudado.ToString("N2")</h6>
+                    </div>
+
+                    <div class="col-md-3">
+                        <p class="text-muted mb-1">Comisión</p>
+                        <h6 class="text-danger">₡@item.MontoTotalComision.ToString("N2")</h6>
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center mt-5">
+
+            <div class="mb-3" style="font-size: 60px;">📉</div>
+
+            <h5 class="text-muted mb-3">
+                No hay reportes disponibles
+            </h5>
+
+            <p class="text-muted">
+                Generá los reportes para ver el resumen mensual de los comercios.
+            </p>
+
+            <a asp-action="Generar" class="btn btn-success mt-2 px-4">
+                📊 Generar reportes ahora
+            </a>
+
+        </div>
+    }
+
+</div>

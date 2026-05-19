@@ -1,0 +1,104 @@
+@model List<SinpeEmpresarial.Models.Cajas>
+
+@{
+    ViewData["Title"] = "Cajas";
+}
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Cajas</h2>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="Comercio"
+               asp-action="Index"
+               class="btn btn-secondary btn-rounded">
+                ← Volver a Comercios
+            </a>
+
+            <a asp-action="Create"
+               asp-route-idComercio="@ViewBag.IdComercio"
+               class="btn btn-primary btn-rounded">
+                + Nueva Caja
+            </a>
+
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            var descripcion = item.Descripcion.Length > 20
+            ? item.Descripcion.Substring(0, 20) + "..."
+            : item.Descripcion;
+
+            <div class="card comercio-card mb-4 p-4 shadow-sm">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+                        <h5 class="mb-0">@item.Nombre</h5>
+
+                        <small class="text-muted d-block">
+                            📱 SINPE: @item.TelefonoSINPE
+                        </small>
+                    </div>
+
+                    @if (item.Estado)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactivo</span>
+                    }
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted">Descripción</p>
+                        <p>@descripcion</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted">Fecha de registro</p>
+                        <p>@item.FechaDeRegistro.ToString("dd/MM/yyyy - HH:mm")</p>
+                    </div>
+
+                </div>
+
+               <div class="d-flex gap-2 mt-3">
+
+                    <a asp-action="Edit" asp-route-id="@item.IdCaja"
+                       style="background:#3b3f63; color:#fff; padding:8px 16px; border-radius:20px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                        ✏️ Editar
+                    </a>
+
+                    <a asp-controller="Sinpe"
+                       asp-action="Index"
+                       asp-route-idCaja="@item.IdCaja"
+                       style="background:#3b3f63; color:#fff; padding:8px 16px; border-radius:20px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                        💳 Ver SINPE
+                    </a>
+
+</div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <h5 class="text-muted">
+                No hay cajas registradas
+            </h5>
+        </div>
+    }
+
+</div>

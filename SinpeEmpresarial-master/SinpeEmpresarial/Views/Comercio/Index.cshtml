@@ -1,0 +1,112 @@
+﻿@model IEnumerable<SinpeEmpresarial.Models.Comercio>
+
+@{
+    ViewBag.Title = "Lista De Comercios";
+}
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Lista de Comercios</h2>
+
+        <a class="btn btn-primary btn-rounded"
+           asp-action="Create">
+            + Registrar Comercio
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            <div class="card comercio-card mb-4 p-4 shadow-sm">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+                        <h5 class="mb-0">@item.Nombre</h5>
+
+                        <small class="text-muted d-block">
+                            ID: @item.IdComercio
+                        </small>
+                        <small class="text-muted">
+                            @item.Identificacion -
+                            @(item.TipoDeIdentificacion == 1 ? "Física" :
+                                                item.TipoDeIdentificacion == 2 ? "Jurídica" : "")
+                        </small>
+                    </div>
+
+                    @if (item.Estado)
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactivo</span>
+                    }
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <p class="mb-1 text-muted">Tipo de comercio</p>
+                        <p>
+                            @(item.TipoDeComercio == 1 ? "Restaurantes" :
+                                                item.TipoDeComercio == 2 ? "Supermercados" :
+                                                item.TipoDeComercio == 3 ? "Ferreterías" :
+                                                item.TipoDeComercio == 4 ? "Otros" : "")
+                        </p>
+
+                        <p class="mb-1 text-muted">Teléfono</p>
+                        <p>@item.Telefono</p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <p class="mb-1 text-muted">Correo electrónico</p>
+                        <p>@item.CorreoElectronico</p>
+
+                    </div>
+
+                </div>
+
+                <div class="acciones-pill mt-3">
+
+                    <a class="filtro-btn"
+                       asp-action="Edit"
+                       asp-route-id="@item.IdComercio">
+                        ✏️ Editar
+                    </a>
+
+                    <a class="filtro-btn"
+                       asp-action="Details"
+                       asp-route-id="@item.IdComercio">
+                        🔍 Detalles
+                    </a>
+
+                    <a class="filtro-btn"
+                       asp-controller="Cajas"
+                       asp-action="Index"
+                       asp-route-idComercio="@item.IdComercio">
+                        📦 Cajas
+                    </a>
+
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <h5 class="text-muted">
+                No hay comercios registrados
+            </h5>
+        </div>
+    }
+
+</div>

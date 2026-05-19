@@ -1,0 +1,105 @@
+﻿@model SinpeEmpresarial.Models.Usuario
+
+@{
+    ViewBag.Title = "Registrar Usuario";
+}
+
+<div class="text-center">
+    <h1>Registrar Usuario</h1>
+    <br>
+    <br>
+
+    <div class="mx-auto" style="max-width: 32rem;">
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="Nombres">Nombres</label>
+                <input type="text" class="form-control" asp-for="Nombres" required />
+                <span asp-validation-for="Nombres" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="PrimerApellido">Primer Apellido</label>
+                <input type="text" class="form-control" asp-for="PrimerApellido" required />
+                <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="SegundoApellido">Segundo Apellido</label>
+                <input type="text" class="form-control" asp-for="SegundoApellido" required />
+                <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="Identificacion">Identificación</label>
+                <input type="text" class="form-control" asp-for="Identificacion" required />
+                <span asp-validation-for="Identificacion" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="CorreoElectronico">Correo Electrónico</label>
+                <input type="email" class="form-control" asp-for="CorreoElectronico" required />
+                <span asp-validation-for="CorreoElectronico" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="IdComercio">Comercio</label>
+
+                <select asp-for="IdComercio" class="form-select" required>
+                    <option value="">-- Seleccione un comercio --</option>
+
+                    @foreach (var comercio in ViewBag.Comercios)
+                    {
+                        <option value="@comercio.IdComercio">
+                            @comercio.Nombre
+                        </option>
+                    }
+                </select>
+
+                <span asp-validation-for="IdComercio" class="text-danger"></span>
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-success">
+                Registrar
+            </button>
+
+            <br><br>
+
+            <a class="btn btn-secondary text-white text-decoration-none" asp-action="Index">
+                Regresar
+            </a>
+
+        </form>
+
+        <br>
+
+        @{
+            var mensajeError = TempData["ErrorRegistro"] as string;
+        }
+
+        @if (!string.IsNullOrEmpty(mensajeError))
+        {
+            <div class="alert alert-danger text-center">
+                @mensajeError
+            </div>
+        }
+
+        <script>
+            setTimeout(function () {
+                var alert = document.querySelector('.alert');
+                if (alert) {
+                    alert.style.display = 'none';
+                }
+            }, 4000);
+        </script>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,80 @@
+﻿@model SinpeEmpresarial.Models.Comercio
+
+@{
+    ViewBag.Title = "Detalles";
+}
+
+<div class="text-center">
+    <h1>Detalles Del Comercio</h1>
+    <br>
+    <br>
+
+    <div class="card mx-auto"
+         style="width: 18rem;"
+         role="region"
+         aria-label="Detalles del comercio">
+
+        <ul class="list-group list-group-flush">
+
+            <li class="list-group-item">
+                <strong>Identificación:</strong> @Model.Identificacion
+            </li>
+
+            <li class="list-group-item">
+                <strong>Tipo De Identificación:</strong>
+                @(Model.TipoDeIdentificacion == 1 ? "Física" :
+                                Model.TipoDeIdentificacion == 2 ? "Jurídica" : "")
+            </li>
+
+            <li class="list-group-item">
+                <strong>Nombre:</strong> @Model.Nombre
+            </li>
+
+            <li class="list-group-item">
+                <strong>Tipo De Comercio:</strong>
+                @(Model.TipoDeComercio == 1 ? "Restaurantes" :
+                                Model.TipoDeComercio == 2 ? "Supermercados" :
+                                Model.TipoDeComercio == 3 ? "Ferreterías" :
+                                Model.TipoDeComercio == 4 ? "Otros" : "")
+            </li>
+
+            <li class="list-group-item">
+                <strong>Teléfono:</strong> @Model.Telefono
+            </li>
+
+            <li class="list-group-item">
+                <strong>Correo Electrónico:</strong> @Model.CorreoElectronico
+            </li>
+
+            <li class="list-group-item">
+                <strong>Dirección:</strong> @Model.Direccion
+            </li>
+
+            <li class="list-group-item">
+                <strong>Fecha De Registro:</strong>
+                @Model.FechaDeRegistro.ToString("dd/MM/yyyy")
+            </li>
+
+            <li class="list-group-item">
+                <strong>Fecha De Modificación:</strong>
+                @(Model.FechaDeModificacion != null ?
+                                Model.FechaDeModificacion.Value.ToString("dd/MM/yyyy") :
+                                    "Sin modificaciones")
+            </li>
+
+            <li class="list-group-item">
+                <strong>Estado:</strong>
+                @(Model.Estado ? "Activo" : "Inactivo")
+            </li>
+
+        </ul>
+    </div>
+
+    <br>
+
+    <a class="btn btn-primary text-white text-decoration-none"
+       asp-action="Index"
+       aria-label="Regresar a la lista de comercios">
+        Regresar
+    </a>
+</div>

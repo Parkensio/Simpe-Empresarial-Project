@@ -1,0 +1,55 @@
+@model SinpeEmpresarial.Models.Cajas
+
+@{
+    ViewData["Title"] = "Detalle Caja";
+}
+
+<h2>Detalle Caja</h2>
+
+<div class="card"
+     role="region"
+     aria-label="Detalle de la caja">
+
+    <div class="card-body">
+
+        <h5 class="card-title">@Model.Nombre</h5>
+
+        <p class="card-text">
+            <strong>Descripción:</strong> @Model.Descripcion
+        </p>
+
+        <p class="card-text">
+            <strong>Teléfono SINPE:</strong> @Model.TelefonoSINPE
+        </p>
+
+        <p class="card-text">
+            <strong>Fecha de Registro:</strong> @Model.FechaDeRegistro.ToString("g")
+        </p>
+
+        @if (Model.FechaDeModificacion != null)
+        {
+            <p class="card-text">
+                <strong>Fecha de Modificación:</strong> @Model.FechaDeModificacion?.ToString("g")
+            </p>
+        }
+
+        <p class="card-text">
+            <strong>Estado:</strong> @(Model.Estado ? "Activo" : "Inactivo")
+        </p>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.IdCaja"
+           class="btn btn-secondary"
+           aria-label="Editar la caja @Model.Nombre">
+            Editar
+        </a>
+
+        <a asp-action="Index"
+           asp-route-idComercio="@Model.IdComercio"
+           class="btn btn-primary"
+           aria-label="Volver a la lista de cajas">
+            Volver
+        </a>
+
+    </div>
+</div>

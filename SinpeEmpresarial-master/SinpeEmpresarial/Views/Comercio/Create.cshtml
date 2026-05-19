@@ -1,0 +1,97 @@
+﻿@model SinpeEmpresarial.Models.Comercio
+
+@{
+    ViewBag.Title = "Registrar Comercio";
+}
+
+<div class="text-center">
+    <h1>Registrar Comercio</h1>
+    <br>
+    <br>
+    <div class="mx-auto" style="max-width: 32rem;">
+        <form asp-action="Create" method="post">
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label for="Identificacion">Identificación</label>
+                <input type="text" class="form-control" asp-for="Identificacion" name="Identificacion" required aria-label="Identificación del comercio" />
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="TipoDeIdentificacion">Tipo De Identificación</label>
+                <select class="form-control" asp-for="TipoDeIdentificacion" required aria-label="Tipo de identificación del comercio">
+                    <option value="">-- Seleccione un tipo --</option>
+                    <option value="1">Física</option>
+                    <option value="2">Jurídica</option>
+                </select>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label for="Nombre">Nombre</label>
+                <input type="text" class="form-control" asp-for="Nombre" name="Nombre" required aria-label="Nombre del comercio" />
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label asp-for="TipoDeComercio">Tipo De Comercio</label>
+                <select class="form-control" asp-for="TipoDeComercio" required aria-label="Tipo de comercio">
+                    <option value="">-- Seleccione un tipo --</option>
+                    <option value="1">Restaurantes</option>
+                    <option value="2">Supermercados</option>
+                    <option value="3">Ferreterías</option>
+                    <option value="4">Otros</option>
+                </select>
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label for="Telefono">Telefono</label>
+                <input type="text" class="form-control" asp-for="Telefono" name="Telefono" required aria-label="Teléfono del comercio" />
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label for="CorreoElectronico">Correo Electrónico</label>
+                <input type="text" class="form-control" asp-for="CorreoElectronico" name="CorreoElectronico" required aria-label="Correo electrónico del comercio" />
+            </div>
+
+            <div class="form-group mx-sm-3 mb-2">
+                <label for="Direccion">Dirección</label>
+                <input type="text" class="form-control" asp-for="Direccion" name="Direccion" required aria-label="Dirección del comercio" />
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary" aria-label="Registrar comercio">
+                Registrar
+            </button>
+
+            <br>
+            <br>
+
+            <a class="btn btn-primary text-white text-decoration-none" asp-action="Index" aria-label="Regresar a la lista de comercios">
+                Regresar
+            </a>
+
+        </form>
+
+        <br>
+
+        @{
+            var mensajeError = TempData["ErrorRegistro"] as string;
+        }
+
+        @if (!string.IsNullOrEmpty(mensajeError))
+        {
+            <div class="alert alert-danger text-center" role="alert" aria-live="assertive">
+                @mensajeError
+            </div>
+        }
+
+        <script>
+            setTimeout(function () {
+                var alert = document.querySelector('.alert');
+                if (alert) {
+                    alert.style.display = 'none';
+                }
+            }, 4000);
+        </script>
+
+    </div>
+</div>

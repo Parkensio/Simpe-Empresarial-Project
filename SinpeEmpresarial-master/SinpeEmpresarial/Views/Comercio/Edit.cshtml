@@ -1,0 +1,77 @@
+﻿@model SinpeEmpresarial.Models.Comercio
+
+@{
+    ViewBag.Title = "Editar Comercio";
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Editar Comercio</h2>
+    </div>
+
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 600px; border-radius: 12px;">
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="IdComercio" />
+            <input type="hidden" asp-for="Identificacion" />
+            <input type="hidden" asp-for="TipoDeIdentificacion" />
+            <input type="hidden" asp-for="FechaDeRegistro" />
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Nombre</label>
+                <input asp-for="Nombre" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tipo de Comercio</label>
+                <select asp-for="TipoDeComercio" class="form-control">
+                    <option value="">-- Seleccione un tipo --</option>
+                    <option value="1">Restaurantes</option>
+                    <option value="2">Supermercados</option>
+                    <option value="3">Ferreterías</option>
+                    <option value="4">Otros</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Teléfono</label>
+                <input asp-for="Telefono" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Correo Electrónico</label>
+                <input asp-for="CorreoElectronico" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Dirección</label>
+                <input asp-for="Direccion" class="form-control" />
+            </div>
+
+            <div class="form-check mt-3">
+                <input asp-for="Estado" class="form-check-input" />
+                <label class="form-check-label fw-semibold">
+                    Está activo
+                </label>
+            </div>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+
+                <button type="submit"
+                        class="btn btn-primary btn-rounded px-4">
+                    ✏️ Editar
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary btn-rounded px-4">
+                    ← Regresar
+                </a>
+
+            </div>
+
+        </form>
+    </div>
+
+</div>

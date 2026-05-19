@@ -1,0 +1,344 @@
+html {
+    font-size: 100%;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 3.75rem;
+    transition: all 0.3s ease;
+}
+
+:root {
+    --color-primary: #43349B;
+    --color-secondary: #413870;
+    --color-dark: #322E46;
+}
+
+.btn:focus,
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(67, 52, 155, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #43349B, #413870);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+.btn-rounded {
+    border-radius: 10px;
+}
+
+.btn-exportar {
+    background: #16a34a;
+    color: white;
+    border-radius: 12px;
+    padding: 8px 18px;
+    border: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+    .btn-exportar:hover {
+        background: #15803d;
+        transform: translateY(-2px);
+    }
+
+.btn-icon {
+    background: #eef2ff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .btn-icon:hover {
+        background: #c7d2fe;
+        transform: scale(1.1);
+    }
+
+.dropdown-menu {
+    border-radius: 12px;
+    padding: 8px;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.dropdown-item {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+    .dropdown-item:hover {
+        background: #f1f1ff;
+    }
+
+.card {
+    border-radius: 15px;
+    border: none;
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+.custom-navbar {
+    background: linear-gradient(135deg, #322E46, #43349B);
+}
+
+.navbar .nav-link {
+    color: white !important;
+}
+
+    .navbar .nav-link:hover {
+        color: #c7c3ff !important;
+    }
+
+.buscador {
+    max-width: 350px;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.filtro-btn {
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: #e5e7eb;
+    color: #333;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+    .filtro-btn:hover {
+        background: #dcdcff;
+    }
+
+    .filtro-btn.active {
+        background: linear-gradient(135deg, #43349B, #413870);
+        color: white;
+    }
+
+.tabla-pro thead {
+    background: #322E46;
+    color: white;
+}
+
+.tabla-pro tbody tr:hover {
+    background: #f1f1ff;
+}
+
+.badge-tabla {
+    background: linear-gradient(135deg, #43349B, #413870);
+    color: white;
+    border-radius: 12px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.modal-content {
+    border-radius: 16px;
+    border: none;
+}
+
+.modal-header-pro {
+    background: linear-gradient(135deg, #43349B, #413870);
+    color: white;
+}
+
+body[data-bs-theme="light"] {
+    background-color: #f4f5fb;
+    color: #2C2B33;
+}
+
+body[data-bs-theme="dark"] {
+    background-color: #1e1e2f;
+    color: #ffffff;
+}
+
+    body[data-bs-theme="dark"] p,
+    body[data-bs-theme="dark"] h1,
+    body[data-bs-theme="dark"] h2,
+    body[data-bs-theme="dark"] h3,
+    body[data-bs-theme="dark"] h4,
+    body[data-bs-theme="dark"] h5,
+    body[data-bs-theme="dark"] h6,
+    body[data-bs-theme="dark"] span,
+    body[data-bs-theme="dark"] small {
+        color: #ffffff !important;
+    }
+
+    body[data-bs-theme="dark"] .text-muted {
+        color: #b0b3c6 !important;
+    }
+
+    body[data-bs-theme="dark"] .card {
+        background-color: #2b2b3c;
+        color: #ffffff;
+    }
+
+    body[data-bs-theme="dark"] hr {
+        border-color: #555;
+    }
+
+.comercio-card .acciones-pill {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+    .comercio-card .acciones-pill a {
+        text-decoration: none !important;
+        color: #333;
+        background: #e5e7eb;
+        padding: 8px 16px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .comercio-card .acciones-pill a:hover {
+            background: #dcdcff;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+.hero-pro {
+    background: linear-gradient(135deg, #f8f9fc, #eef1f7);
+    color: #2c2c2c;
+}
+
+body[data-bs-theme="dark"] .hero-pro {
+    background: #1f1f2e;
+    color: #ffffff;
+}
+
+.hero-img-soft {
+    max-width: 260px;
+    opacity: 0.65;
+    filter: grayscale(35%);
+    transition: all 0.3s ease;
+}
+
+    .hero-img-soft:hover {
+        opacity: 0.9;
+        filter: none;
+        transform: scale(1.02);
+    }
+
+/* 🔥 HERO CARD CORREGIDO */
+.hero-card {
+    background: linear-gradient(135deg, #e2e6ea, #d6dbe0);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.cambio-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 5px solid #6c757d;
+}
+
+.cambio-item.old {
+    background: #ffe5e5;
+    color: #b30000;
+}
+
+.cambio-item.new {
+    background: #e6ffe6;
+    color: #006600;
+}
+
+.bitacora-header {
+    background: #ffffff;
+    border-radius: 15px;
+}
+
+.bitacora-table thead {
+    background: #1e1e2f;
+    color: #fff;
+}
+
+.bitacora-table tbody tr:hover {
+    background: #f5f6fa;
+}
+
+.btn-acciones {
+    background-color: #f1f3f5 !important;
+    border: none !important;
+    transition: all 0.2s ease;
+}
+
+    .btn-acciones:hover {
+        background-color: #bfc2f0 !important;
+        color: #000 !important;
+    }
+
+.footer-pro {
+    background: #c7c9f3;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+
+body[data-bs-theme="dark"] .hero-card {
+    background: linear-gradient(135deg, #e2e6ea, #d6dbe0);
+}
+
+    body[data-bs-theme="dark"] .hero-card h1,
+    body[data-bs-theme="dark"] .hero-card p,
+    body[data-bs-theme="dark"] .hero-card span {
+        color: #2c2c2c !important;
+    }
+
+
+
+
+    body[data-bs-theme="dark"] .hero-card * {
+        color: #2c2c2c !important;
+    }
+
+
+
+    body[data-bs-theme="dark"] .hero-card h1,
+    body[data-bs-theme="dark"] .hero-card p,
+    body[data-bs-theme="dark"] .hero-card span,
+    body[data-bs-theme="dark"] .hero-card a {
+        color: #2c2c2c !important;
+    }
+
+.hero-title {
+    color: #000 !important;
+}
+
+.hero-subtitle {
+    color: #000 !important;
+}
+
+
+.comercio-card .acciones-pill a {
+    background: #2f3147 !important;
+    color: #fff !important;
+    border: 1px solid #3a3d5c;
+}
+
+    .comercio-card .acciones-pill a:hover {
+        background: #bfc2f0 !important;
+        color: #000 !important;
+    }

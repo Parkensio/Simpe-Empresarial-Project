@@ -1,0 +1,53 @@
+@{
+    var title = "Banco Los Patitos";
+    var subtitle = "Sistema de gestión de pagos SINPE para comercios";
+}
+
+<section class="hero-pro py-5">
+    <div class="container hero-card" style="background:#d6d8f7;">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+
+                <h1 class="hero-title" style="color:#000 !important;">
+                    @title
+                </h1>
+
+                <p class="hero-subtitle" style="color:#000 !important;">
+                    @subtitle
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-3">
+
+                    @if (User.IsInRole("Administrador"))
+                    {
+
+                        <a asp-controller="Sinpe" asp-action="Create"
+                           class="btn btn-hero-primary px-4 py-2" style="color:#000 !important;">
+                            🚀 Registrar Pago
+                        </a>
+                    }
+                    @if (User.IsInRole("Cajero"))
+                    {
+                        <a asp-controller="Cajas" asp-action="Index"
+                           class="btn btn-hero-secondary px-4 py-2" style="color:#000 !important;">
+                            📊 Administrar Cajas
+                        </a>
+                    }
+                </div>
+
+            </div>
+
+            <div class="col-md-5 text-center d-none d-md-block">
+
+                <img src="https://i.postimg.cc/xjBVwvb9/pato-empresarial.png"
+                     alt="Banco Los Patitos"
+                     class="img-fluid hero-img-soft" />
+
+            </div>
+
+        </div>
+
+    </div>
+</section>

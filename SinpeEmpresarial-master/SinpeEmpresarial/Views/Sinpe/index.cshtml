@@ -1,0 +1,104 @@
+﻿@model List<SinpeEmpresarial.Models.Sinpe>
+
+@{
+    ViewData["Title"] = "Transferencias SINPE";
+}
+
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">💸 Transferencias SINPE</h2>
+
+        <a asp-action="Create"
+           class="btn btn-primary btn-rounded">
+            + Nueva transferencia
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model)
+        {
+            var descripcion = !string.IsNullOrEmpty(item.Descripcion) && item.Descripcion.Length > 20
+            ? item.Descripcion.Substring(0, 20) + "..."
+            : item.Descripcion;
+
+            <div class="card mb-4 p-4 shadow-sm border-0">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+                        <h5 class="mb-0">@item.NombreOrigen</h5>
+
+                        <small class="text-muted d-block">
+                            📱 @item.TelefonoOrigen
+                        </small>
+
+                        <small class="text-muted d-block">
+                            🧾 SINPE-@item.IdSinpe
+                        </small>
+                    </div>
+
+                    @if (item.Estado)
+                    {
+                        <span class="badge bg-success">Sincronizado</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">No sincronizado</span>
+                    }
+
+                </div>
+
+                <hr />
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <p class="mb-1 text-muted">Referencia</p>
+                        <p>@(descripcion ?? "Sin descripción")</p>
+
+                        <p class="mb-1 text-muted">Destinatario</p>
+                        <p>@item.NombreDestinatario</p>
+
+                        <p class="mb-1 text-muted">Teléfono Destino</p>
+                        <p>@item.TelefonoDestinatario</p>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <p class="mb-1 text-muted">Fecha</p>
+                        <p>@item.FechaDeRegistro.ToString("dd/MM/yyyy HH:mm")</p>
+
+                        <p class="mb-1 text-muted">Monto</p>
+                        <p class="fw-bold fs-4 text-success">
+                            ₡@item.Monto.ToString("N2")
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <h5 class="text-muted">
+                No hay transferencias SINPE registradas
+            </h5>
+
+            <p class="text-muted">
+                Registrá tu primer pago SINPE para comenzar.
+            </p>
+
+            <a asp-action="Create" class="btn btn-success mt-2">
+                + Registrar SINPE
+            </a>
+        </div>
+    }
+
+</div>

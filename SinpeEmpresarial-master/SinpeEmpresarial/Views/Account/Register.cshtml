@@ -1,0 +1,41 @@
+﻿@model SinpeEmpresarial.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Registrarse";
+}
+
+<h2>Registrarse</h2>
+
+<form asp-action="Register" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div>
+        <label asp-for="Email">Correo electrónico</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Password">Contraseña</label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="ConfirmPassword">Confirmar contraseña</label>
+        <input asp-for="ConfirmPassword" class="form-control" />
+        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Rol">Rol</label>
+        <select asp-for="Rol" class="form-control">
+            <option value="">-- Seleccione un rol --</option>
+            <option value="Administrador">Administrador</option>
+            <option value="Cajero">Cajero</option>
+        </select>
+        <span asp-validation-for="Rol" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Registrarse</button>
+</form>
